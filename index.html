@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TriageMate</title>
+<meta name="claude:search" content="Website for TriageMate, an AI co-pilot concept that helps emergency department nurses spot the sickest patients first. It walks through the problem, the four features, the patient journey, the AI technologies, who decides what, and the ethics safeguards, with an explainer video. Clinical white and deep teal look with a live triage queue and heartbeat line, like a hospital product landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: clinical, calm, confident; a hospital product site for a class pitch
+   IDEA: the triage desk monitor: a live queue sorted by risk with a heartbeat trace
+   PICTURE: a nurse dashboard card with patient rows, vitals and one alert pulsing
+   COLOUR and TYPE: deep teal field, white, ink; ER red accent for alerts only. Outfit + Inter
+   LAYOUT: teal hero band with dashboard, then white sections, numbered journey, video, ethics, footer */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0a1a1c);--soft:light-dark(#eef6f5,#112628);--ink:light-dark(#0f2224,#e6f1f0);--mute:light-dark(#4b6265,#9cb3b5);
+--teal:#0c5e63;--teal2:#0f7a7f;--red:#e5383b;--amber:#f2a33a;--line:light-dark(#d6e5e4,#22393b);--card:light-dark(#fff,#132a2c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.08;text-wrap:balance;margin:0 0 .5em}
+h2{font-size:clamp(30px,4vw,44px)}h3{font-size:20px}
+p{margin:0 0 1em}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.soft{background:var(--soft)}
+.lead{font-size:18px;color:var(--mute);max-width:62ch}
+nav{position:sticky;top:0;z-index:5;background:var(--teal);color:#fff;padding:12px max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+nav b{font:700 20px Outfit,sans-serif;margin-right:auto;display:flex;align-items:center;gap:8px}
+nav a{text-decoration:none;font-size:15px;opacity:.85;padding:6px 0}nav a:hover{opacity:1}
+.logo{width:26px;height:26px}
+.hero{background:var(--teal);color:#fff;padding-top:clamp(32px,5vw,64px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(38px,5.4vw,64px);margin-bottom:.35em}
+.hero p{font-size:19px;color:#cfe7e6;max-width:36ch}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;font-weight:600;text-decoration:none;background:#fff;color:var(--teal)}
+.btn.o{background:transparent;color:#fff;border:1.5px solid #ffffff80}
+.btn:focus-visible,nav a:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+/* dashboard */
+.dash{background:#fff;color:#0f2224;border-radius:18px;box-shadow:0 30px 60px -20px #00000070;overflow:hidden}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid #e3eeed;font-size:14px}
+.dh strong{font:600 16px Outfit,sans-serif}
+.live{display:flex;align-items:center;gap:6px;color:#0c5e63;font-weight:600}
+.live i{width:8px;height:8px;border-radius:50%;background:#2bb673;animation:pulse 1.6s infinite}
+.row{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 18px;border-bottom:1px solid #eef4f4}
+.lvl{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font:700 16px Outfit,sans-serif;color:#fff}
+.row small{display:block;color:#5a7174;font-size:13px}
+.vit{font-size:13px;color:#5a7174;white-space:nowrap;text-align:right}
+.row.alert{background:#fff1f1}
+.row.alert .vit{color:var(--red);font-weight:600}
+.ecg{height:64px;background:#0b2a2c;display:block;width:100%}
+.ecg path{fill:none;stroke:#47e0a0;stroke-width:2;stroke-dasharray:900;stroke-dashoffset:900;animation:draw 3s linear infinite}
+.tag{font-size:12px;color:#8aa;padding:8px 18px;background:#f7fbfb}
+@keyframes pulse{50%{opacity:.3}}@keyframes draw{to{stroke-dashoffset:0}}
+.hero-foot{margin-top:clamp(32px,5vw,56px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#ffffff30;border-top:1px solid #ffffff30}
+.stat{background:var(--teal);padding:20px 4px 4px}
+.stat b{display:block;font:700 clamp(30px,4vw,44px) Outfit,sans-serif}
+.stat span{color:#cfe7e6;font-size:15px}
+.src{font-size:13px;color:var(--mute);margin-top:18px}
+.hero .src{color:#a6cfcd}
+/* grids */
+.g{display:grid;gap:20px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.g5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+.card p:last-child{margin:0}
+.card p{color:var(--mute)}
+.ico{width:44px;height:44px;border-radius:12px;background:var(--teal);color:#fff;display:grid;place-items:center;margin-bottom:14px}
+.ico svg{width:24px;height:24px}
+.q{border-left:4px solid var(--teal2);padding:4px 0 4px 20px;font:500 clamp(20px,2.4vw,26px)/1.35 Outfit,sans-serif;margin:28px 0 0;max-width:46ch}
+.step{position:relative;padding-top:56px}
+.step .n{position:absolute;top:0;left:0;width:40px;height:40px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font:700 17px Outfit,sans-serif}
+.step p{color:var(--mute);font-size:15px}
+.vs{margin-top:28px}
+.vs .card:first-child{background:transparent}
+.vs .card:last-child{background:var(--teal);color:#fff;border-color:var(--teal)}.vs .card:last-child p{color:#cfe7e6}
+ul.ck{list-style:none;padding:0;margin:0}
+ul.ck li{padding:10px 0 10px 30px;border-bottom:1px solid var(--line);position:relative}
+ul.ck li::before{content:"";position:absolute;left:2px;top:17px;width:12px;height:12px;border-radius:50%;background:var(--teal2)}
+.hum li::before{background:var(--red)}
+.rule{margin-top:24px;padding:22px 24px;border-radius:16px;background:var(--red);color:#fff;font:600 clamp(19px,2.2vw,24px)/1.35 Outfit,sans-serif}
+.rule small{display:block;font:400 15px/1.5 Inter,sans-serif;opacity:.9;margin-top:6px}
+.vid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:center}
+video{width:100%;border-radius:16px;background:#000;display:block;max-height:70vh}
+.demo a.btn{background:var(--teal);color:#fff;margin-top:12px}
+.eth h3{display:flex;gap:10px;align-items:center}
+.eth dl{margin:0}.eth dt{font-weight:600;font-size:14px;color:var(--teal2);margin-top:14px}
+:root[data-theme=dark] .eth dt{color:#5fd3cf}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .eth dt{color:#5fd3cf}}
+.eth dd{margin:2px 0 0;color:var(--mute)}
+footer{background:#08393c;color:#cfe7e6}
+.end{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:28px 0}
+.end div{border-top:2px solid #ffffff40;padding-top:14px}.end b{font:600 22px Outfit,sans-serif;color:#fff;display:block}
+@media(max-width:900px){.g4,.g5{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:minmax(0,1fr)}.vid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}nav .links{display:none}}
+@media(max-width:600px){.g2,.g4,.g5,.end{grid-template-columns:minmax(0,1fr)}.hero-foot{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}.ecg path{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b><svg class="logo" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M2 12h5l2-5 4 10 2-5h7"/></svg>TriageMate</b>
+<span class="links" style="display:contents"><a href="#problem">Problem</a><a href="#solution">Solution</a><a href="#journey">How it works</a><a href="#humans">Who decides</a><a href="#video">Video</a><a href="#ethics">Ethics</a></span></div></nav>
+
+<header class="hero band">
+<div class="wrap">
+<div>
+<h1>AI that helps nurses see the sickest first</h1>
+<p>TriageMate is an AI co-pilot for the emergency department triage desk. It gives nurses a second opinion and watches every waiting patient, while humans keep every decision.</p>
+<div class="btns"><a class="btn" href="#solution">See how it works</a><a class="btn o" href="#video">Watch the video</a></div>
+</div>
+<div class="dash" aria-label="Example nurse dashboard">
+<div class="dh"><strong>Waiting room · live queue</strong><span class="live"><i></i>Sorted by risk</span></div>
+<div id="queue"></div>
+<svg class="ecg" viewBox="0 0 600 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34h70l8-14 8 28 10-44 10 50 8-20h90l8-14 8 28 10-44 10 50 8-20h90l8-14 8 28 10-44 10 50 8-20h90l8-14 8 28 10-44 10 50 8-20h52"/></svg>
+<div class="tag">Example screen with made-up patients</div>
+</div>
+</div>
+<div class="wrap hero-foot">
+<div class="stat"><b>1 in 3</b><span>ED visits mistriaged in a US study of 5.3 million visits</span></div>
+<div class="stat"><b>16,600+</b><span>excess deaths in England in 2024 linked to long A&amp;E waits</span></div>
+<div class="stat"><b>3.3%</b><span>of patients under-triaged: judged less urgent than they were</span></div>
+</div>
+<p class="wrap src">Sources: Sax et al., JAMA Network Open (2023); Royal College of Emergency Medicine (2025).</p>
+</header>
+
+<section class="band" id="problem"><div class="wrap">
+<h2>Emergency departments are under pressure</h2>
+<p class="lead">Every patient who walks in is triaged: a nurse decides how urgent their case is, often in a few minutes and with limited information. When EDs are crowded, those quick decisions carry life-or-death consequences.</p>
+<div class="g g3" style="margin-top:28px">
+<div class="card"><h3>Patients</h3><p>Long waits, and a patient can quietly get worse in the waiting room without anyone noticing.</p></div>
+<div class="card"><h3>Nurses</h3><p>Fast, high-stakes calls with little information, while crowding, fatigue and paperwork take time away from patients.</p></div>
+<div class="card"><h3>Hospitals and society</h3><p>Worse outcomes, staff burnout and lower public trust. People who struggle to describe symptoms, for example because of language, are at higher risk.</p></div>
+</div>
+<p class="q">How might AI help nurses spot high-risk patients earlier, without taking the decision away from them?</p>
+</div></section>
+
+<section class="band soft" id="solution"><div class="wrap">
+<h2>An AI co-pilot for the triage desk</h2>
+<p class="lead">Four features, each built on technology that already works in hospitals today, combined into one workflow designed around the nurse.</p>
+<div class="g g4" style="margin-top:28px" id="feat"></div>
+</div></section>
+
+<section class="band" id="journey"><div class="wrap">
+<h2>A patient's journey</h2>
+<div class="g g5" style="margin-top:28px" id="steps"></div>
+<div class="g g2 vs">
+<div class="card"><h3>Today</h3><p>Paper forms, rushed judgments and an unwatched waiting room.</p></div>
+<div class="card"><h3>With TriageMate</h3><p>Clear information, a second opinion, and every waiting patient watched.</p></div>
+</div>
+</div></section>
+
+<section class="band soft"><div class="wrap">
+<h2>The AI behind it</h2>
+<div class="g g3" style="margin-top:28px" id="tech"></div>
+<h3 style="margin-top:44px">Why it's feasible: each piece already exists</h3>
+<div class="g g4" id="proof"></div>
+<p class="src">Sources: Blomberg et al., Resuscitation (2019); Kaiser Permanente (2024); Royal College of Physicians, NEWS2 (2017).</p>
+</div></section>
+
+<section class="band" id="humans"><div class="wrap">
+<h2>Human-AI collaboration: who decides what</h2>
+<div class="g g2" style="margin-top:28px">
+<div class="card"><h3>TriageMate supports</h3><ul class="ck"><li>Collects symptoms and history</li><li>Suggests a level, with reasons</li><li>Watches vital signs around the clock</li><li>Drafts notes and routine alerts</li></ul></div>
+<div class="card"><h3>Humans always decide</h3><ul class="ck hum"><li>The final triage level</li><li>Any downgrade or dismissed alert</li><li>Diagnosis, treatment and discharge</li><li>Conversations with patients and families</li></ul></div>
+</div>
+<div class="rule">Golden rule: AI can raise an alarm, but only a human can lower one.<small>Nurse-first design: the nurse chooses a level before seeing the AI's suggestion, so they don't just copy the machine.</small></div>
+</div></section>
+
+<section class="band soft" id="video"><div class="wrap vid">
+<video src="video.mp4" controls playsinline preload="metadata"></video>
+<div class="demo">
+<h2>See it in 50 seconds</h2>
+<p class="lead">The story of Sara in a busy ER: check-in, triage and a waiting-room alert. AI assists, nurses decide.</p>
+<a class="btn" href="https://triage-mate-flow.base44.app">Open the app mockup</a>
+</div>
+</div></section>
+
+<section class="band eth" id="ethics"><div class="wrap">
+<h2>Built responsibly</h2>
+<div class="g g2" style="margin-top:28px" id="eth"></div>
+<p class="src">Sources: Obermeyer et al., Science (2019); UK ICO ruling on Royal Free London NHS Trust (2017); Wong et al., JAMA Internal Medicine (2021); EU MDR, UK MHRA and US FDA guidance on AI as a medical device.</p>
+</div></section>
+
+<footer class="band"><div class="wrap">
+<h2 style="color:#fff">AI as an extra set of eyes, not a replacement</h2>
+<div class="end">
+<div><b>Earlier</b>High-risk patients are spotted sooner, including in the waiting room.</div>
+<div><b>Human-led</b>Nurses keep every important decision and get time back from paperwork.</div>
+<div><b>Responsible</b>Fairness testing, privacy by design, clear reasons and clear responsibility.</div>
+</div>
+<p style="font-size:14px;margin:0">TriageMate · BAI101 AI and Modern Life · Group project, healthcare</p>
+</div></footer>
+
+<script>
+{
+const L={1:'#e5383b',2:'#f07a2b',3:'#f2a33a',4:'#2bb673',5:'#3a8fd6'};
+const Q=[
+ {l:2,n:'Patient A · 67',s:'Chest pain, sweating',v:'HR 118 · SpO₂ 91% ↓',a:1},
+ {l:2,n:'Patient B · 54',s:'Shortness of breath',v:'HR 104 · SpO₂ 94%'},
+ {l:3,n:'Patient C · 31',s:'Abdominal pain · Arabic check-in',v:'HR 92 · SpO₂ 98%'},
+ {l:4,n:'Patient D · 22',s:'Ankle injury',v:'HR 78 · SpO₂ 99%'}];
+document.getElementById('queue').innerHTML=Q.map(p=>`<div class="row${p.a?' alert':''}"><div class="lvl" style="background:${L[p.l]}">${p.l}</div><div><b>${p.n}</b><small>${p.s}</small></div><div class="vit">${p.a?'Getting worse · nurse paged<br>':''}${p.v}</div></div>`).join('');
+const I={chat:'<path d="M4 5h16v11H9l-5 4z"/>',scale:'<path d="M12 3v18M5 7h14M5 7l-3 7h6zM19 7l-3 7h6z"/>',heart:'<path d="M3 12h4l2-4 3 8 2-4h7"/>',doc:'<path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7"/>'};
+const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${I[k]}</svg>`;
+const F=[
+ ['chat','Smart check-in','Patients describe symptoms by voice or text, in their own language, at a kiosk or on their phone. The AI asks follow-up questions and builds a clear summary.'],
+ ['scale','Urgency second opinion','After the nurse makes their own call, the AI suggests a triage level (1–5) and shows the top reasons behind it.'],
+ ['heart','Waiting-room watch','A wireless vital-signs patch tracks heart rate, oxygen and breathing. The AI alerts a nurse if someone starts to get worse.'],
+ ['doc','Auto-notes and updates','Generative AI drafts the triage note for the nurse to check and sends patients plain-language updates on their wait.']];
+document.getElementById('feat').innerHTML=F.map(f=>`<div class="card"><div class="ico">${svg(f[0])}</div><h3>${f[1]}</h3><p>${f[2]}</p></div>`).join('');
+const S=[['Arrive','Patient walks in and gets a vital-signs patch'],['Check in','Describes symptoms to the AI in any language'],['Nurse triage','Nurse decides the level, then sees the AI second opinion'],['Monitored wait','AI watches vitals and alerts if they worsen'],['Doctor','Doctor receives a ready summary']];
+document.getElementById('steps').innerHTML=S.map((s,i)=>`<div class="step"><span class="n">${i+1}</span><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
+const T=[['Natural language processing','Understands symptom descriptions in many languages and asks follow-up questions.'],['Predictive analytics','Estimates urgency and risk of deterioration from symptoms, vitals and history; forecasts busy hours for staffing.'],['Computer vision','Reads ID cards and medicine boxes at check-in, so records fill in automatically.'],['Generative AI','Drafts triage notes for the nurse and plain-language updates for patients.'],['Agentic AI','Handles routine coordination: pages the right nurse, updates the queue, alerts the bed team. It never orders treatment.']];
+document.getElementById('tech').innerHTML=T.map(t=>`<div class="card"><h3>${t[0]}</h3><p>${t[1]}</p></div>`).join('');
+const P=[['Corti (Denmark)','AI listening to Copenhagen emergency calls recognised cardiac arrest more often than human dispatchers in a 2019 study.'],['Ambient AI scribes','Abridge and Microsoft Dragon Copilot already draft clinical notes. Kaiser Permanente rolled out Abridge in 2024.'],['Early-warning scores','UK hospitals already use the NEWS2 score from vital signs. Machine learning can make it continuous.'],['Symptom chatbots','Apps such as Ada Health already take symptom histories, and language models work in dozens of languages.']];
+document.getElementById('proof').innerHTML=P.map(t=>`<div class="card"><h3>${t[0]}</h3><p>${t[1]}</p></div>`).join('');
+const E=[
+ ['Fairness and bias','Trained on past data, the AI could learn old inequalities and under-triage women, older people, minorities or non-native speakers.','A widely used US algorithm used health spending as a stand-in for need, so Black patients had to be much sicker to get the same score.','Diverse training data; accuracy tested for every group before launch and every quarter; no cost-based proxies; multilingual check-in so language never lowers urgency.'],
+ ['Data privacy','Very sensitive health data, voice recordings and constant vital signs.','In 2017 the UK regulator ruled that the Royal Free hospital broke data law by sharing 1.6 million patient records with Google DeepMind without telling patients properly.','Clear consent at check-in; data stays in the hospital\'s own systems; only the data needed; voice deleted after transcription; encryption and role-based access.'],
+ ['Transparency','A "black box" score nurses can\'t question, and patients who don\'t know AI was involved.','An independent study of Epic\'s sepsis prediction tool, used in hundreds of US hospitals, found it missed about two-thirds of sepsis cases.','Every suggestion shows its top reasons and confidence; independent testing published before use; patients told that AI assists, with a human-only option.'],
+ ['Accountability','When something goes wrong, it is unclear who is responsible: the nurse, the hospital or the AI company.','AI tools that influence care are regulated as medical devices in the EU, UK and US, which puts legal duties on makers and hospitals.','The clinician owns each decision and the hospital owns the system; an AI oversight board of doctors, nurses, an ethicist and a patient representative; a full audit log; manual backup if the system fails.']];
+document.getElementById('eth').innerHTML=E.map(e=>`<div class="card"><h3>${e[0]}</h3><dl><dt>Risk</dt><dd>${e[1]}</dd><dt>Real case</dt><dd>${e[2]}</dd><dt>Our safeguards</dt><dd>${e[3]}</dd></dl></div>`).join('');
+}
+</script>
+</body>
+</html>
